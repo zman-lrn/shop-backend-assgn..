@@ -1,0 +1,30 @@
+export async function up(queryInterface, Sequelize) {
+  await queryInterface.createTable("OrderItems", {
+    id: {
+      allowNull: false,
+      autoIncrement: true,
+      primaryKey: true,
+      type: Sequelize.INTEGER,
+    },
+    product_id: {
+      type: Sequelize.INTEGER,
+    },
+    order_id: {
+      type: Sequelize.INTEGER,
+    },
+    quantity: {
+      type: Sequelize.INTEGER,
+    },
+    createdAt: {
+      allowNull: false,
+      type: Sequelize.DATE,
+    },
+    updatedAt: {
+      allowNull: false,
+      type: Sequelize.DATE,
+    },
+  });
+}
+export async function down(queryInterface, Sequelize) {
+  await queryInterface.dropTable("OrderItems");
+}
